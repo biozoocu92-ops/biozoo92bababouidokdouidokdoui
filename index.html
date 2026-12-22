@@ -17,6 +17,7 @@
       --border: #24362e;
       --tag-bg: rgba(46, 168, 126, 0.16);
       --tag-text: #7ee2be;
+      --hero-grad: linear-gradient(135deg, #124534 0%, #1c6b50 100%);
     }
 
     body.light {
@@ -31,259 +32,359 @@
       --border: #d6e2db;
       --tag-bg: #e3f2eb;
       --tag-text: #135c43;
-    } 
-    :root,
-  body.light[data-theme="green"] {
-  --accent: #1f7a5c;
-  --accent-bright: #2ea87e;
-  --tag-bg: rgba(46, 168, 126, 0.16);
-  --tag-text: #7ee2be;
-  --hero-grad: linear-gradient(135deg, #124534 0%, #1c6b50 100%);
-}
+      --hero-grad: linear-gradient(135deg, #176b4f 0%, #258d6a 100%);
+    }
 
-body.light[data-theme="blue"] {
-  --accent: #1d4ed8;
-  --accent-bright: #60a5fa;
-  --tag-bg: rgba(96, 165, 250, 0.16);
-  --tag-text: #93c5fd;
-  --hero-grad: linear-gradient(135deg, #132c66 0%, #1d4ed8 100%);
-}
+    body[data-theme="green"] {
+      --accent: #1f7a5c;
+      --accent-bright: #2ea87e;
+      --tag-bg: rgba(46, 168, 126, 0.16);
+      --tag-text: #7ee2be;
+      --hero-grad: linear-gradient(135deg, #124534 0%, #1c6b50 100%);
+    }
 
-body.light[data-theme="purple"] {
-  --accent: #6d28d9;
-  --accent-bright: #a78bfa;
-  --tag-bg: rgba(167, 139, 250, 0.16);
-  --tag-text: #c4b5fd;
-  --hero-grad: linear-gradient(135deg, #34166b 0%, #6d28d9 100%);
-}
+    body[data-theme="blue"] {
+      --accent: #1d4ed8;
+      --accent-bright: #60a5fa;
+      --tag-bg: rgba(96, 165, 250, 0.16);
+      --tag-text: #93c5fd;
+      --hero-grad: linear-gradient(135deg, #132c66 0%, #1d4ed8 100%);
+    }
+
+    body[data-theme="purple"] {
+      --accent: #6d28d9;
+      --accent-bright: #a78bfa;
+      --tag-bg: rgba(167, 139, 250, 0.16);
+      --tag-text: #c4b5fd;
+      --hero-grad: linear-gradient(135deg, #34166b 0%, #6d28d9 100%);
+    }
+
+    body.light[data-theme="green"] {
+      --accent: #176b4f;
+      --accent-bright: #1f8a66;
+      --tag-bg: #e3f2eb;
+      --tag-text: #135c43;
+      --hero-grad: linear-gradient(135deg, #176b4f 0%, #258d6a 100%);
+    }
+
+    body.light[data-theme="blue"] {
+      --accent: #1d4ed8;
+      --accent-bright: #2563eb;
+      --tag-bg: #dbeafe;
+      --tag-text: #1e40af;
+      --hero-grad: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    }
+
+    body.light[data-theme="purple"] {
+      --accent: #6d28d9;
+      --accent-bright: #7c3aed;
+      --tag-bg: #ede9fe;
+      --tag-text: #5b21b6;
+      --hero-grad: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+    }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans Thai", "Sarabun", sans-serif;
+      font-family: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      transition: background 0.2s, color 0.2s;
+      line-height: 1.6;
     }
 
     .app-shell {
-      display: grid;
-      grid-template-columns: 260px 1fr;
+      display: flex;
       min-height: 100vh;
     }
 
     .sidebar {
+      width: 260px;
+      flex-shrink: 0;
       background: var(--sidebar-bg);
       border-right: 1px solid var(--border);
       padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
       position: sticky;
       top: 0;
       height: 100vh;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      padding: 6px 8px;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #1b6b50, #2ea87e);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent);
       color: #fff;
-      font-weight: 700;
       display: grid;
       place-items: center;
-      font-size: 1.1rem;
+      font-weight: 700;
+      font-size: 18px;
+      transition: background 0.25s ease;
     }
 
-    .brand h2 { margin: 0; font-size: 1.05rem; letter-spacing: 0.3px; }
-    .brand p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+    .brand h2 {
+      margin: 0;
+      font-size: 18px;
+    }
 
-    .nav-menu { display: flex; flex-direction: column; gap: 6px; }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
 
     .nav-item {
-      text-align: left;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid transparent;
+      border: 0;
       background: transparent;
-      color: var(--muted);
-      font-size: 0.95rem;
+      color: var(--text);
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: 0.15s;
-      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .nav-item:hover { background: var(--card-2); color: var(--text); }
-    .nav-item.active { background: var(--accent); color: #ffffff; font-weight: 600; }
+    .nav-item:hover {
+      background: var(--card-2);
+    }
+
+    .nav-item.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
 
     .sidebar-footer {
       margin-top: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      gap: 8px;
     }
 
-    .theme-btn {
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.88rem;
-    }
-
-    .main-content {
-      padding: 28px 32px;
-      max-width: 1080px;
+    .theme-toggle {
       width: 100%;
-    }
-
-    .tab-section { display: none; }
-    .tab-section.active { display: block; }
-
-    .hero-banner {
-      background: var(--hero-grad);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 24px 28px;
-      color: #f2fbf7;
-      margin-bottom: 22px;
-    }
-
-    .hero-eyebrow {
-      font-size: 0.8rem;
-      opacity: 0.9;
-      background: rgba(255, 255, 255, 0.14);
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .hero-banner h1 { margin: 0 0 8px; font-size: 1.7rem; line-height: 1.25; }
-    .hero-banner p { margin: 0 0 18px; font-size: 0.95rem; opacity: 0.92; max-width: 680px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    .btn-primary {
-      background: #ffffff;
-      color: #134a37;
-      padding: 9px 16px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      display: inline-block;
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      padding: 9px 16px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 0.9rem;
-      display: inline-block;
-    }
-
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr 200px 180px;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .controls input, .controls select {
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 0.92rem;
-      font-family: inherit;
-      outline: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .controls input:focus, .controls select:focus { border-color: var(--accent-bright); }
-    .result-count { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
-    .cards { display: grid; gap: 16px; }
+    .main-content {
+      flex: 1;
+      padding: 28px 32px 64px;
+      max-width: 1180px;
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    .hero-banner {
+      background: var(--hero-grad);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 20px;
+      transition: background 0.3s ease;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    .hero-banner p {
+      margin: 0 0 18px;
+      max-width: 720px;
+      opacity: 0.95;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #111827;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .controls input,
+    .controls select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .stats {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-    .course-title { margin: 0; font-size: 1.15rem; }
-    .course-title .code { color: var(--accent-bright); margin-right: 8px; font-weight: 700; }
-    .time { font-size: 0.78rem; color: var(--muted); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
-    .tag {
+    .code {
+      font-weight: 700;
+      color: var(--accent-bright);
+      font-size: 13px;
+    }
+
+    .title {
+      margin: 2px 0 0;
+      font-size: 18px;
+    }
+
+    .badge {
       background: var(--tag-bg);
       color: var(--tag-text);
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
-      font-size: 0.88rem;
+      font-size: 12px;
       color: var(--muted);
     }
 
-    .meta-grid strong { color: var(--text); }
-
-    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
 
     .box {
       background: var(--card-2);
-      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
-      font-size: 0.9rem;
-      white-space: pre-wrap;
+      padding: 10px 12px;
+      font-size: 13px;
     }
 
-    .box strong { display: block; margin-bottom: 4px; color: var(--accent-bright); font-size: 0.84rem; }
-    .reviewer { margin-top: 10px; font-size: 0.84rem; color: var(--muted); text-align: right; }
-    .reviewer strong { color: var(--text); }
+    .box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+
+    .comment {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+    }
 
     .empty-panel {
       background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .empty-panel h3 {
+      margin: 0 0 8px;
+    }
+
+    .empty-panel p {
+      margin: 0 0 14px;
       color: var(--muted);
     }
 
-    @media (max-width: 860px) {
-      .app-shell { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .app-shell { flex-direction: column; }
       .sidebar {
-        position: static;
+        width: 100%;
         height: auto;
+        position: static;
         border-right: none;
         border-bottom: 1px solid var(--border);
       }
@@ -294,7 +395,7 @@ body.light[data-theme="purple"] {
     }
   </style>
 </head>
-<body>
+<body data-theme="green">
   <div class="app-shell">
     <aside class="sidebar">
       <div class="brand">
@@ -312,7 +413,7 @@ body.light[data-theme="purple"] {
       </nav>
 
       <div class="sidebar-footer">
-        <button class="theme-btn" id="themeToggle">สลับโหมดสว่าง / มืด</button>
+        <button id="themeToggle" class="theme-toggle" type="button">สลับโหมดสว่าง / มืด</button>
       </div>
     </aside>
 
@@ -321,32 +422,37 @@ body.light[data-theme="purple"] {
         <div class="hero-banner">
           <div class="hero-eyebrow">BIOZOO92 · รีวิววิชาเรียนจากรุ่นพี่</div>
           <h1>รีวิววิชา Gen-ed</h1>
-          <p>รวบรวมข้อมูลการเช็คชื่อ งานกลุ่ม การออกสนาม การสอบ ข้อดี-ข้อเสีย และคำแนะนำจากรุ่นพี่เพื่อช่วยตัดสินใจลงทะเบียน</p>
+          <p>รวบรวมข้อมูลการเช็กชื่อ งานกลุ่ม การออกสนาม การสอบ ข้อดี-ข้อเสีย และคำแนะนำจากรุ่นพี่เพื่อช่วยตัดสินใจลงทะเบียน</p>
           <div class="hero-actions">
-            <a id="formLink" class="btn-primary" href="#" target="_blank" rel="noopener">+ ส่งรีวิววิชา</a>
-            <a class="btn-secondary" href="#reviewsContainer">ดูรีวิวทั้งหมด</a>
+            <a id="formLink" class="btn btn-primary" href="#" target="_blank" rel="noopener">+ ส่งรีวิววิชา</a>
+            <a class="btn btn-ghost" href="#reviewsGrid">ดูรีวิวทั้งหมด</a>
           </div>
         </div>
 
         <div class="controls">
-          <input type="text" id="searchInput" placeholder="ค้นหารหัสวิชา หรือชื่อวิชา..." />
-          <select id="categoryFilter"><option value="">ทุกหมวดวิชา</option></select>
-          <select id="termFilter"><option value="">ทุกภาคการศึกษา</option></select>
+          <input id="searchInput" type="search" placeholder="ค้นหารหัสวิชา หรือชื่อวิชา..." />
+          <select id="categoryFilter">
+            <option value="">ทุกหมวดวิชา</option>
+          </select>
+          <select id="termFilter">
+            <option value="">ทุกภาคการศึกษา</option>
+          </select>
         </div>
 
-        <div class="result-count" id="resultCount">กำลังโหลดข้อมูลรีวิว...</div>
-        <div class="cards" id="reviewsContainer"></div>
+        <div id="stats" class="stats">กำลังโหลดข้อมูลรีวิว...</div>
+        <div id="reviewsGrid" class="grid"></div>
       </section>
 
       <section id="major" class="tab-section">
         <div class="hero-banner">
-          <div class="hero-eyebrow">BIOZOO92 · Biology & Zoology</div>
+          <div class="hero-eyebrow">BIOZOO92 · Biology</div>
           <h1>รีวิววิชาภาค</h1>
           <p>พื้นที่สำหรับรวบรวมรีวิวรายวิชาบังคับและวิชาเลือกในภาค</p>
         </div>
         <div class="empty-panel">
           <h3>กำลังรวบรวมข้อมูล</h3>
-          <p>https://forms.gle/3qzzMSvQy89cjrEaA</p>
+          <p>ส่งรีวิววิชาภาคเพิ่มเติมผ่านแบบฟอร์มด้านล่าง</p>
+          <a class="btn btn-primary" href="https://forms.gle/3qzzMSvQy89cjrEaA" target="_blank" rel="noopener">เปิดฟอร์มส่งรีวิว</a>
         </div>
       </section>
 
@@ -357,18 +463,23 @@ body.light[data-theme="purple"] {
           <p>รวมลิงก์ชีทสรุปและเอกสารประกอบการเรียนแยกตามรายวิชา</p>
         </div>
         <div class="empty-panel">
-          <h3>ยังไม่มีลิงก์ชีทสรุป</h3>
-          <p>https://drive.google.com/drive/folders/1XuUznmVIT8NOeCsHt5sXqSWfDt9S1q-G</p>
+          <h3>คลังชีทสรุปและเอกสาร</h3>
+          <p>เปิดโฟลเดอร์รวมไฟล์สรุปบน Google Drive</p>
+          <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1Xu" target="_blank" rel="noopener">เปิด Google Drive</a>
         </div>
       </section>
     </main>
   </div>
 
   <script>
-    // ====== ตั้งค่าลิงก์ของบัญชี/ชีตใหม่ ======
-    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTZMGnIERzotCC50NL2WxSRd4XZGLthJub3qAQlrfunev12u9anBNzCv8L5C7xmAsZml9jDfixQTul0/pub?gid=462879606&single=true&output=csv";
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTZMGiERzotCC50NL2WxSRd4XZGLthJub3qAQ1rfunev12u9anBNzCv8L5C7xMsZm19jdF/pub?output=csv";
     const FORM_URL = "https://forms.gle/3qzzMSvQy89cjrEaA";
-    // =========================================
+
+    const themeMap = {
+      gened: "green",
+      major: "blue",
+      sheets: "purple"
+    };
 
     document.getElementById("formLink").href = FORM_URL;
 
@@ -376,11 +487,8 @@ body.light[data-theme="purple"] {
       document.body.classList.toggle("light");
     });
 
-    const themeMap = {
-  gened: "green",
-  major: "blue",
-  sheets: "purple"
-};
+    const navButtons = document.querySelectorAll(".nav-item");
+    const tabSections = document.querySelectorAll(".tab-section");
 
     navButtons.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -389,162 +497,166 @@ body.light[data-theme="purple"] {
         btn.classList.add("active");
         tabSections.forEach(sec => {
           sec.classList.toggle("active", sec.id === targetId);
-          document.body.dataset.theme = themeMap[targetId] || "green";
         });
+        document.body.dataset.theme = themeMap[targetId] || "green";
       });
     });
+
+    let allReviews = [];
 
     function parseCSV(text) {
       const rows = [];
       let row = [];
-      let current = "";
+      let val = "";
       let inQuotes = false;
 
       for (let i = 0; i < text.length; i++) {
-        const char = text[i];
+        const ch = text[i];
         const next = text[i + 1];
 
-        if (char === '"' && inQuotes && next === '"') {
-          current += '"';
-          i++;
-        } else if (char === '"') {
-          inQuotes = !inQuotes;
-        } else if (char === "," && !inQuotes) {
-          row.push(current.trim());
-          current = "";
-        } else if ((char === "\n" || char === "\r") && !inQuotes) {
-          if (char === "\r" && next === "\n") i++;
-          row.push(current.trim());
-          if (row.some(cell => cell !== "")) rows.push(row);
+        if (ch === '"') {
+          if (inQuotes && next === '"') {
+            val += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          row.push(val);
+          val = "";
+        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(val);
+          if (row.some(cell => cell.trim() !== "")) rows.push(row);
           row = [];
-          current = "";
+          val = "";
         } else {
-          current += char;
+          val += ch;
         }
       }
-      if (current !== "" || row.length > 0) {
-        row.push(current.trim());
-        if (row.some(cell => cell !== "")) rows.push(row);
+      if (val.length || row.length) {
+        row.push(val);
+        if (row.some(cell => cell.trim() !== "")) rows.push(row);
       }
       return rows;
     }
 
-    function escapeHTML(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function escapeHTML(str = "") {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
     }
 
-    let allReviews = [];
+    function normalizeRows(rows) {
+      if (!rows.length) return [];
+      const headers = rows[0].map(h => h.trim().toLowerCase());
+      const findCol = (keys, fallbackIdx) => {
+        const idx = headers.findIndex(h => keys.some(k => h.includes(k)));
+        return idx >= 0 ? idx : fallbackIdx;
+      };
 
-    function populateFilters(data) {
-      const categories = [...new Set(data.map(r => r.category).filter(Boolean))].sort();
-      const terms = [...new Set(data.map(r => r.term).filter(Boolean))].sort();
+      const idxCode = findCol(["code", "รหัส"], 1);
+      const idxName = findCol(["name", "ชื่อวิชา", "subject"], 2);
+      const idxCat = findCol(["category", "หมวด"], 3);
+      const idxTerm = findCol(["term", "ภาค", "semester"], 4);
+      const idxScore = findCol(["score", "คะแนน", "rating"], 5);
+      const idxPros = findCol(["pro", "ข้อดี"], 6);
+      const idxCons = findCol(["con", "ข้อเสีย"], 7);
+      const idxComment = findCol(["comment", "รีวิว", "ความเห็น"], 8);
 
-      const catSelect = document.getElementById("categoryFilter");
-      const termSelect = document.getElementById("termFilter");
-
-      categories.forEach(c => {
-        const opt = document.createElement("option");
-        opt.value = c;
-        opt.textContent = c;
-        catSelect.appendChild(opt);
-      });
-
-      terms.forEach(t => {
-        const opt = document.createElement("option");
-        opt.value = t;
-        opt.textContent = t;
-        termSelect.appendChild(opt);
-      });
+      return rows.slice(1).map(r => ({
+        code: (r[idxCode] || "").trim(),
+        name: (r[idxName] || "").trim(),
+        category: (r[idxCat] || "").trim(),
+        term: (r[idxTerm] || "").trim(),
+        score: (r[idxScore] || "").trim(),
+        pros: (r[idxPros] || "").trim(),
+        cons: (r[idxCons] || "").trim(),
+        comment: (r[idxComment] || "").trim()
+      })).filter(item => item.code || item.name || item.comment);
     }
 
-    function render() {
+    function populateFilters(items) {
+      const catSel = document.getElementById("categoryFilter");
+      const termSel = document.getElementById("termFilter");
+
+      const categories = [...new Set(items.map(i => i.category).filter(Boolean))].sort();
+      const terms = [...new Set(items.map(i => i.term).filter(Boolean))].sort();
+
+      catSel.innerHTML = '<option value="">ทุกหมวดวิชา</option>' +
+        categories.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+
+      termSel.innerHTML = '<option value="">ทุกภาคการศึกษา</option>' +
+        terms.map(t => `<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`).join("");
+    }
+
+    function renderReviews() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const cat = document.getElementById("categoryFilter").value;
       const term = document.getElementById("termFilter").value;
 
-      const filtered = allReviews.filter(r => {
+      const filtered = allReviews.filter(item => {
         const matchQ = !q ||
-          r.code.toLowerCase().includes(q) ||
-          r.name.toLowerCase().includes(q);
-        const matchCat = !cat || r.category === cat;
-        const matchTerm = !term || r.term === term;
+          item.code.toLowerCase().includes(q) ||
+          item.name.toLowerCase().includes(q) ||
+          item.comment.toLowerCase().includes(q);
+        const matchCat = !cat || item.category === cat;
+        const matchTerm = !term || item.term === term;
         return matchQ && matchCat && matchTerm;
       });
 
-      document.getElementById("resultCount").textContent =
-        `แสดง ${filtered.length} จาก ${allReviews.length} รีวิว`;
+      const stats = document.getElementById("stats");
+      const grid = document.getElementById("reviewsGrid");
 
-      const container = document.getElementById("reviewsContainer");
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-panel">ไม่พบรีวิวที่ตรงกับเงื่อนไข</div>`;
+      stats.textContent = `แสดง ${filtered.length} จาก ${allReviews.length} รีวิว`;
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty-panel"><h3>ไม่พบรีวิวที่ตรงกับเงื่อนไข</h3><p>ลองล้างคำค้นหาหรือเปลี่ยนตัวกรอง</p></div>';
         return;
       }
 
-      container.innerHTML = filtered.map(r => `
+      grid.innerHTML = filtered.map(item => `
         <article class="card">
-          <div class="card-head">
-            <h2 class="course-title"><span class="code">${escapeHTML(r.code)}</span>${escapeHTML(r.name)}</h2>
-            <span class="time">${escapeHTML(r.timestamp)}</span>
+          <div class="card-top">
+            <div>
+              <div class="code">${escapeHTML(item.code || "GEN-ED")}</div>
+              <h3 class="title">${escapeHTML(item.name || "ไม่ระบุชื่อวิชา")}</h3>
+            </div>
+            ${item.score ? `<span class="badge">${escapeHTML(item.score)}</span>` : ""}
           </div>
-          <div class="tags">
-            ${r.category ? `<span class="tag">${escapeHTML(r.category)}</span>` : ""}
-            ${r.term ? `<span class="tag">${escapeHTML(r.term)}</span>` : ""}
-            ${r.mode ? `<span class="tag">${escapeHTML(r.mode)}</span>` : ""}
-          </div>
-          <div class="meta-grid">
-            <div><strong>การเช็คชื่อ:</strong> ${escapeHTML(r.attendance || "-")}</div>
-            <div><strong>งานกลุ่ม:</strong> ${escapeHTML(r.groupWork || "-")}</div>
-            <div><strong>ออกสนาม:</strong> ${escapeHTML(r.fieldWork || "-")}</div>
-            <div><strong>การสอบ:</strong> ${escapeHTML(r.exam || "-")}</div>
+          <div class="meta">
+            ${item.category ? `<span>หมวด: ${escapeHTML(item.category)}</span>` : ""}
+            ${item.term ? `<span>ภาค: ${escapeHTML(item.term)}</span>` : ""}
           </div>
           <div class="pros-cons">
-            <div class="box"><strong>ข้อดีของวิชา</strong>${escapeHTML(r.pros || "-")}</div>
-            <div class="box"><strong>ข้อเสียของวิชา</strong>${escapeHTML(r.cons || "-")}</div>
+            <div class="box"><strong>ข้อดี</strong>${escapeHTML(item.pros || "-")}</div>
+            <div class="box"><strong>ข้อเสีย</strong>${escapeHTML(item.cons || "-")}</div>
           </div>
-          ${r.extra ? `<div class="box" style="margin-top: 10px;"><strong>เพิ่มเติม</strong>${escapeHTML(r.extra)}</div>` : ""}
-          <div class="reviewer">ผู้รีวิว: <strong>${escapeHTML(r.reviewer || "ไม่ระบุ")}</strong></div>
+          ${item.comment ? `<p class="comment">${escapeHTML(item.comment)}</p>` : ""}
         </article>
       `).join("");
     }
 
-    document.getElementById("searchInput").addEventListener("input", render);
-    document.getElementById("categoryFilter").addEventListener("change", render);
-    document.getElementById("termFilter").addEventListener("change", render);
+    document.getElementById("searchInput").addEventListener("input", renderReviews);
+    document.getElementById("categoryFilter").addEventListener("change", renderReviews);
+    document.getElementById("termFilter").addEventListener("change", renderReviews);
 
     fetch(CSV_URL)
       .then(res => {
-        if (!res.ok) throw new Error("โหลดไฟล์ CSV ไม่สำเร็จ");
+        if (!res.ok) throw new Error("โหลด CSV ไม่สำเร็จ");
         return res.text();
       })
       .then(text => {
-        const rows = parseCSV(text);
-        allReviews = rows.slice(1).reverse().map(cols => ({
-          timestamp: cols[0] || "",
-          code: cols[1] || "",
-          name: cols[2] || "ไม่ระบุชื่อวิชา",
-          category: cols[3] || "",
-          term: cols[4] || "",
-          mode: cols[5] || "",
-          pros: cols[6] || "",
-          cons: cols[7] || "",
-          attendance: cols[8] || "",
-          groupWork: cols[9] || "",
-          fieldWork: cols[10] || "",
-          exam: cols[11] || "",
-          extra: cols[12] || "",
-          reviewer: cols[13] || ""
-        }));
+        allReviews = normalizeRows(parseCSV(text));
         populateFilters(allReviews);
-        render();
+        renderReviews();
       })
       .catch(err => {
-        console.error(err);
-        document.getElementById("resultCount").textContent = "โหลดข้อมูลไม่สำเร็จ กรุณาตรวจสอบลิงก์ CSV";
+        document.getElementById("stats").textContent = "โหลดข้อมูลรีวิวไม่สำเร็จ";
+        document.getElementById("reviewsGrid").innerHTML =
+          `<div class="empty-panel"><h3>เกิดข้อผิดพลาดในการโหลดข้อมูล</h3><p>${escapeHTML(err.message)}</p></div>`;
       });
   </script>
 </body>
