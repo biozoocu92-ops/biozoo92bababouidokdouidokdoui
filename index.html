@@ -157,7 +157,7 @@ body.light[data-theme="purple"] {
     .tab-section.active { display: block; }
 
     .hero-banner {
-      background: linear-gradient(135deg, #124534 0%, #1c6b50 100%);
+      background: var(--hero-grad);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 16px;
       padding: 24px 28px;
@@ -376,8 +376,11 @@ body.light[data-theme="purple"] {
       document.body.classList.toggle("light");
     });
 
-    const navButtons = document.querySelectorAll(".nav-item");
-    const tabSections = document.querySelectorAll(".tab-section");
+    const themeMap = {
+  gened: "green",
+  major: "blue",
+  sheets: "purple"
+};
 
     navButtons.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -386,6 +389,7 @@ body.light[data-theme="purple"] {
         btn.classList.add("active");
         tabSections.forEach(sec => {
           sec.classList.toggle("active", sec.id === targetId);
+          document.body.dataset.theme = themeMap[targetId] || "green";
         });
       });
     });
